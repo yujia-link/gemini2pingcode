@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini to PingCode Wiki</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="../assets/icon32.png" alt="Logo" class="brand-icon" />
+        <div>
+          <h1 class="brand-title">Gemini → PingCode Wiki</h1>
+          <p class="brand-sub">原生 Markdown 复制 · 本地会话直传</p>
+        </div>
+      </div>
+      <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="header-link">
+        打开 Gemini ↗
+      </a>
+    </header>
+
+    <!-- PingCode Server & Session Status -->
+    <section class="card">
+      <div class="section-header">
+        <h2 class="section-title">PingCode 服务地址与会话</h2>
+        <button type="button" class="btn-ghost btn-xs" id="useCurrentTabHostBtn" title="使用当前标签页域名">
+          取当前页域名
+        </button>
+      </div>
+
+      <form class="host-row" id="hostForm">
+        <input
+          type="url"
+          id="inputBaseUrl"
+          class="host-input"
+          placeholder="https://pingcode.asiic.cn"
+          required
+        />
+        <button type="submit" class="btn-primary btn-sm">保存</button>
+      </form>
+
+      <div class="status-row">
+        <div class="status-left">
+          <span class="status-dot" id="statusDot"></span>
+          <div class="status-text-wrap">
+            <div class="status-title" id="statusTitle">正在检测 PingCode 会话...</div>
+            <div class="status-desc" id="statusDesc"></div>
+          </div>
+        </div>
+        <div class="status-actions">
+          <button type="button" class="btn-ghost btn-xs" id="refreshAllBtn" title="刷新会话与知识库列表">刷新</button>
+          <button type="button" class="btn-primary btn-xs" id="grantPermBtn" hidden>授权站点</button>
+          <a class="btn-link btn-xs" id="openPingCodeLink" target="_blank" rel="noopener noreferrer" hidden>打开 Wiki ↗</a>
+        </div>
+      </div>
+
+      <div class="banner-msg" id="bannerMsg" hidden></div>
+    </section>
+
+    <!-- Live Space + Directory Tree Picker -->
+    <section class="card">
+      <div class="section-header">
+        <h2 class="section-title">默认导出位置（实时联动）</h2>
+        <button type="button" class="btn-ghost btn-xs" id="refreshSpacesBtn">刷新知识库</button>
+      </div>
+
+      <label class="field">
+        <span>目标知识库</span>
+        <select id="spaceSelect" class="select-input">
+          <option value="">正在加载知识库列表...</option>
+        </select>
+      </label>
+
+      <div class="tree-section">
+        <div class="popup-tree-toolbar">
+          <input type="search" id="popupTreeSearch" placeholder="搜索 Wiki 目录或页面..." />
+          <button type="button" class="btn-ghost btn-xs" id="popupTreeFolderOnlyBtn">仅目录</button>
+          <button type="button" class="btn-ghost btn-xs" id="refreshTreeBtn">刷新</button>
+        </div>
+        <div class="popup-tree-list" id="popupTreeList"></div>
+        <div class="selected-summary" id="selectedSummary">当前默认位置：加载中...</div>
+      </div>
+    </section>
+
+    <!-- Preferences -->
+    <section class="card">
+      <h2 class="section-title">导出偏好</h2>
+      <div class="pref-list">
+        <label class="switch-row">
+          <div>
+            <div class="pref-name">静默一键导出（跳过确认弹窗）</div>
+            <div class="pref-desc">开启后点击按钮直接用 Gemini 提问作为标题导入到上述默认目录；未开启时也可按住 Shift 点击静默导入</div>
+          </div>
+          <input type="checkbox" id="prefSilentExport" class="toggle" />
+        </label>
+
+        <label class="switch-row">
+          <div>
+            <div class="pref-name">默认在文首附加当前提问引用</div>
+            <div class="pref-desc">将对应的用户 Prompt 以引用块形式放在导入文档开头</div>
+          </div>
+          <input type="checkbox" id="prefPrependPrompt" class="toggle" />
+        </label>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section class="card">
+      <div class="section-header">
+        <h2 class="section-title">最近导出记录</h2>
+        <button type="button" class="btn-ghost btn-xs" id="clearHistoryBtn">清空</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "gemini-to-pingcode-wiki",
+  "version": "1.0.0",
+  "description": "Chrome/Edge Manifest V3 extension that exports Google Gemini responses as Markdown directly to PingCode Wiki using local browser session.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
